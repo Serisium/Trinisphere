@@ -18,6 +18,14 @@ speculative/deferred material to it.
   being asked.
 - Everything deploys as a container (arch.md D4). Nothing is installed
   on the host OS; the manager-on-host design from v1 is dead.
+- The trust invariant (arch.md D7): no model-bearing container gets
+  secrets, the podman socket, or network. All authority is `equip`
+  broker verbs over mounted Unix sockets. Never mount the podman
+  socket or a `Secret=` into a creature (the agent containers).
+- One agent type: `creature` (arch.md D7/D8). No manager/worker split.
+  A creature *casts* children via an `equip` verb (it requests; `equip`
+  performs), ids are hierarchical and equip-assigned, and grants
+  attenuate down the tree. "Spawn" is "cast"; "worker" is "creature".
 - Build/test loop: `podman build -t localhost/embercleave-os:dev .`,
   then `podman machine os apply containers-storage:localhost/embercleave-os:dev --restart`,
   then verify over `podman machine ssh`.

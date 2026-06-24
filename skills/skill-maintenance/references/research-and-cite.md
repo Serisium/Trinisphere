@@ -38,7 +38,7 @@ Public docs are sometimes thin or out of date. When the doc page does not descri
 https://github.com/<org>/<repo>/blob/v<version>/<path-in-repo>
 ```
 
-`v<version>` must match the repo's pinned version. For embercleave: `vitest@^2.1.8` → `https://github.com/vitest-dev/vitest/blob/v2.1.8/...`. The TypeScript signature for `vi.fn` came from this approach because `vitest.dev/guide/mocking.html` did not show the generic form.
+`v<version>` must match the repo's pinned version. For trinisphere: `vitest@^2.1.8` → `https://github.com/vitest-dev/vitest/blob/v2.1.8/...`. The TypeScript signature for `vi.fn` came from this approach because `vitest.dev/guide/mocking.html` did not show the generic form.
 
 Source-derived citations should still cite the GitHub URL inline. The pinned version in the URL is part of the citation — it freezes the claim against future edits.
 

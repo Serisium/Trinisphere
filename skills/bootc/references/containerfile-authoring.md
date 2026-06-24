@@ -1,6 +1,6 @@
 # Containerfile authoring rules for fedora-bootc
 
-This is the reference for what may and may not appear in the embercleave bootc Containerfile (sketched in `arch.md:349-382`). bootc images are OCI images that *also* boot a kernel and run systemd as PID 1. Most normal Containerfile syntax works; the constraints come from how bootc/ostree lay out the running system.
+This is the reference for what may and may not appear in the trinisphere bootc Containerfile (sketched in `arch.md:349-382`). bootc images are OCI images that *also* boot a kernel and run systemd as PID 1. Most normal Containerfile syntax works; the constraints come from how bootc/ostree lay out the running system.
 
 ## Filesystem zones at runtime
 
@@ -24,10 +24,10 @@ bootc with composefs presents `/` as read-only. The deployment root is a chroot 
 - `RUN dnf install -y <pkgs> && dnf clean all` — standard pattern, same as any container image.
 - Drop systemd units in `/usr/lib/systemd/system/` and `RUN systemctl enable <unit>` to start them at boot.
 - Use `/etc/containers/systemd/*.container`, `*.kube`, `*.volume` for Quadlets. The generator runs at boot and emits transient systemd units.
-- Use `tmpfiles.d` (`/etc/tmpfiles.d/` or `/usr/lib/tmpfiles.d/`) to declare runtime-needed directories with correct ownership. embercleave already does this for `/run/pi-swarm/` (arch.md:377-378).
+- Use `tmpfiles.d` (`/etc/tmpfiles.d/` or `/usr/lib/tmpfiles.d/`) to declare runtime-needed directories with correct ownership. trinisphere already does this for `/run/pi-swarm/` (arch.md:377-378).
 - Put data that is read-only at runtime under `/usr/share/...` (e.g., move things some packages place in `/var/www` to `/usr/share/www` and bind-mount or symlink).
 - Run `bootc container lint` as the final `RUN` step. As of bootc 1.1.6+ it warns about missing tmpfiles.d entries, bad `/var` content, and similar.
-- Use `loginctl enable-linger <user>` during build for any user whose user-mode systemd needs to start at boot without a login. embercleave does this for `swarm` (arch.md:381).
+- Use `loginctl enable-linger <user>` during build for any user whose user-mode systemd needs to start at boot without a login. trinisphere does this for `swarm` (arch.md:381).
 - For embedded container images the host needs offline, build them as a tarball and `COPY` + `podman load` (arch.md:369-370).
 
 ### DON'T
@@ -37,7 +37,7 @@ bootc with composefs presents `/` as read-only. The deployment root is a chroot 
 - Do not edit `/etc/passwd`, `/etc/shadow` post-install via runbook. Run `useradd` at build time and leave the user image-defined.
 - Do not modify shipped distro config files in `/etc` directly. Use drop-in directories (`/etc/sudoers.d/`, `/etc/systemd/system/<svc>.d/`, `/etc/profile.d/`).
 - Do not assume `/usr/local` content survives a derive build with composefs unless `/usr/local` stays a regular directory (don't symlink it).
-- Do not bake secrets into the image. embercleave uses podman-secret per arch.md §2.
+- Do not bake secrets into the image. trinisphere uses podman-secret per arch.md §2.
 
 ## machine-id
 

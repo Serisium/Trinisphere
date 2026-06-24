@@ -35,7 +35,7 @@ The codebase already enforces "no internal barrel files" (`AGENTS.md`); this rul
 
 ## 3. Did you forget to add a `references[]` entry?
 
-Symptom: `Cannot find module '@serisium/embercleave-protocol'` from a package that obviously depends on it; the file resolves at runtime.
+Symptom: `Cannot find module '@serisium/trinisphere-protocol'` from a package that obviously depends on it; the file resolves at runtime.
 
 Cause: `tsc -b` builds projects in dependency order from each project's `references[]`. If you added the dep to `package.json` but not to the project's `tsconfig.json`, the build does not see the dependency's `.d.ts`.
 
@@ -47,7 +47,7 @@ Fix:
 
 ## 4. Is the dependency a sibling package?
 
-Symptom: imports from `@serisium/embercleave-foo` work in editor but fail at build with "Cannot find module".
+Symptom: imports from `@serisium/trinisphere-foo` work in editor but fail at build with "Cannot find module".
 
 Cause: `dependencies` lists the package without `workspace:*`, so pnpm fetched a published version that lags or doesn't exist.
 
@@ -59,7 +59,7 @@ Symptom: a value import works, but `import type` from the same path fails.
 
 Cause: usually a stale `dist/.tsbuildinfo` — the dependency's `.d.ts` is from a previous build that did not re-emit the type.
 
-Fix: `pnpm --filter @serisium/embercleave-<dep> exec tsc -b --force` then rebuild the dependent.
+Fix: `pnpm --filter @serisium/trinisphere-<dep> exec tsc -b --force` then rebuild the dependent.
 
 ## 6. Is the file outside `rootDir`?
 

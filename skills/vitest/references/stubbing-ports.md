@@ -1,6 +1,6 @@
 # Stubbing ports vs. `vi.fn` / `vi.mock`
 
-embercleave uses ports-and-adapters (`AGENTS.md` "Implementation conventions"), so every use-case takes its dependencies as a plain object of port interfaces. Tests have three knobs to choose from; pick the smallest one that proves the behaviour.
+trinisphere uses ports-and-adapters (`AGENTS.md` "Implementation conventions"), so every use-case takes its dependencies as a plain object of port interfaces. Tests have three knobs to choose from; pick the smallest one that proves the behaviour.
 
 ## 1. Hand-written stub class (default)
 

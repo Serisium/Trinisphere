@@ -1,11 +1,11 @@
 ---
 name: systemd-units
-description: Author and reason about systemd user units, templated services (foo@.service), %-specifiers, [Unit] ordering and restart policy, tmpfiles.d entries that own /run/pi-swarm/, and journald reads for the embercleave pi swarm. Use when writing or editing pi-worker@.container, pi-mgr.container, pi-swarm.target, pi-swarm.conf under /etc/tmpfiles.d/; when implementing swarm_logs (journalctl) or swarm_list (systemctl list-units enumeration); when picking After=/PartOf=/BindsTo=/Requires=; when tuning Restart=/RestartSec= for worker crash recovery; when explaining loginctl enable-linger for the swarm user; or when debugging why a user unit did not come up at boot.
+description: Author and reason about systemd user units, templated services (foo@.service), %-specifiers, [Unit] ordering and restart policy, tmpfiles.d entries that own /run/pi-swarm/, and journald reads for the trinisphere pi swarm. Use when writing or editing pi-worker@.container, pi-mgr.container, pi-swarm.target, pi-swarm.conf under /etc/tmpfiles.d/; when implementing swarm_logs (journalctl) or swarm_list (systemctl list-units enumeration); when picking After=/PartOf=/BindsTo=/Requires=; when tuning Restart=/RestartSec= for worker crash recovery; when explaining loginctl enable-linger for the swarm user; or when debugging why a user unit did not come up at boot.
 ---
 
 # systemd for the pi swarm
 
-systemd is the supervision and lifecycle layer in embercleave (Layer 2, alongside Podman). Workers are templated **user** services. The manager is a Quadlet user service. `swarm_logs` reads journald; `swarm_list` reconciles by enumerating user units. Sockets live on tmpfs that `systemd-tmpfiles` recreates on every boot.
+systemd is the supervision and lifecycle layer in trinisphere (Layer 2, alongside Podman). Workers are templated **user** services. The manager is a Quadlet user service. `swarm_logs` reads journald; `swarm_list` reconciles by enumerating user units. Sockets live on tmpfs that `systemd-tmpfiles` recreates on every boot.
 
 ## Why user units (not system units)
 

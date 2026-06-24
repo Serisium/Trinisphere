@@ -1,6 +1,6 @@
 # Adding a new workspace package
 
-When the architecture grows a fifth (or sixth) `@serisium/embercleave-*` package — for example a future `embercleave-rc-server` bridge — wire it consistently with the existing four.
+When the architecture grows a fifth (or sixth) `@serisium/trinisphere-*` package — for example a future `trinisphere-rc-server` bridge — wire it consistently with the existing four.
 
 ## 1. Directory and `package.json`
 
@@ -23,7 +23,7 @@ packages/<name>/
 
 ```json
 {
-  "name": "@serisium/embercleave-<name>",
+  "name": "@serisium/trinisphere-<name>",
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
@@ -42,7 +42,7 @@ packages/<name>/
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@serisium/embercleave-protocol": "workspace:*"
+    "@serisium/trinisphere-protocol": "workspace:*"
   }
 }
 ```

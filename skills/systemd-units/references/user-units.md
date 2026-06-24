@@ -31,7 +31,7 @@ Default behaviour without `loginctl enable-linger`:
 - Logout of the **last** session triggers shutdown of `user@<UID>.service`, which cascades to every user-mode unit. systemd-logind's `KillUserProcesses=` controls this.
 - Boot: nothing happens for users with no active session.
 
-So a worker started over ssh would die when the ssh session closes. A unit `WantedBy=default.target` would never start at boot. This is fundamentally incompatible with the embercleave model.
+So a worker started over ssh would die when the ssh session closes. A unit `WantedBy=default.target` would never start at boot. This is fundamentally incompatible with the trinisphere model.
 
 ## What `enable-linger` changes
 
@@ -43,7 +43,7 @@ So a worker started over ssh would die when the ssh session closes. A unit `Want
 
 Verify: `loginctl show-user swarm` shows `Linger=yes`. Or just `ls /var/lib/systemd/linger/`.
 
-In embercleave the bootc image ships `RUN loginctl enable-linger swarm` in the Containerfile (arch.md:380), making linger part of the immutable host state.
+In trinisphere the bootc image ships `RUN loginctl enable-linger swarm` in the Containerfile (arch.md:380), making linger part of the immutable host state.
 
 ## ssh caveat: missing $XDG_RUNTIME_DIR
 

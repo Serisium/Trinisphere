@@ -1,4 +1,4 @@
-# Authoring conventions for embercleave skills
+# Authoring conventions for trinisphere skills
 
 The full checklist for creating a new skill or auditing an existing one. Combines Anthropic's official progressive-disclosure model with this repo's specific layout.
 
@@ -40,7 +40,7 @@ awk 'NR==1{p=1;next} /^---$/&&p{p=0;exit} p{print}' skills/<name>/SKILL.md | wc 
 Aim for ≤5k tokens (~5KB plain markdown is a fine proxy). Structure:
 
 1. **What this skill is** — one short paragraph.
-2. **Role in embercleave** — connect it to a layer in `arch.md` (cite by line number where load-bearing).
+2. **Role in trinisphere** — connect it to a layer in `arch.md` (cite by line number where load-bearing).
 3. **The procedural body** — the actual decision tree.
 4. **When to load reference files** — bullet list mapping decision branches to `references/<topic>.md`.
 

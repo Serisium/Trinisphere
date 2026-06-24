@@ -71,7 +71,7 @@ Notes:
   "__REALTIME_TIMESTAMP": "1714572345678901",
   "__MONOTONIC_TIMESTAMP": "12345678901",
   "_BOOT_ID": "ab12...",
-  "_HOSTNAME": "embercleave",
+  "_HOSTNAME": "trinisphere",
   "PRIORITY": "6",
   "SYSLOG_IDENTIFIER": "node",
   "_PID": "4321",
@@ -88,7 +88,7 @@ Notes:
 - `--since` with a far-back timestamp scans linearly; bounded by retention.
 - `--follow` is push-based via `inotify`/`sd_journal_wait`; idle cost is zero.
 - Avoid invoking `journalctl` per request when tailing many workers — long-lived child processes per-unit beat repeated short-lived ones, mostly because `journalctl` startup re-mmaps the journal files (~5-20 ms each invocation).
-- Default user journal storage is `volatile` on Fedora (`/run/log/journal/`); set `Storage=persistent` in `journald.conf` if logs must survive reboots. Embercleave's bootc image should configure this if `swarm_logs` ever needs cross-reboot history.
+- Default user journal storage is `volatile` on Fedora (`/run/log/journal/`); set `Storage=persistent` in `journald.conf` if logs must survive reboots. Trinisphere's bootc image should configure this if `swarm_logs` ever needs cross-reboot history.
 
 ## Other useful filters
 

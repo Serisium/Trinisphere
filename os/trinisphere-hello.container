@@ -2,10 +2,10 @@
 # containers are always created with --rm, so a run-once container
 # would vanish before Podman Desktop could show it.
 [Unit]
-Description=embercleave hello-world
+Description=trinisphere hello-world
 
 [Container]
-ContainerName=embercleave-hello
+ContainerName=trinisphere-hello
 Image=quay.io/libpod/alpine:latest
 Exec=sleep infinity
 

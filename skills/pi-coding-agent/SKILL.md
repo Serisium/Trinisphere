@@ -1,9 +1,9 @@
 ---
 name: pi-coding-agent
-description: Author or modify the four pi-swarm-* extensions for embercleave (pi-swarm-protocol, pi-swarm-worker, pi-swarm-manager, pi-swarm-quadlet). Use when registering pi tools (pi.registerTool), hooking lifecycle events (session_start, session_shutdown, before_agent_start / "before_turn", turn_start, turn_end, tool_call, tool_result, agent_end), calling pi.sendUserMessage / pi.sendMessage to inject prompts, rendering UI widgets via ctx.ui.setWidget for the manager's worker-status panel, working with pi's session model (--no-session vs persistent, --continue, --fork, .pi/agent/sessions/), driving pi externally via --mode rpc JSONL, or wiring the PI_SWARM_AGENT_ID env var into a worker. Pi is @mariozechner/pi-coding-agent — a minimal terminal coding harness whose entire extension surface is the ExtensionAPI passed to a default-exported function.
+description: Author or modify the four pi-swarm-* extensions for trinisphere (pi-swarm-protocol, pi-swarm-worker, pi-swarm-manager, pi-swarm-quadlet). Use when registering pi tools (pi.registerTool), hooking lifecycle events (session_start, session_shutdown, before_agent_start / "before_turn", turn_start, turn_end, tool_call, tool_result, agent_end), calling pi.sendUserMessage / pi.sendMessage to inject prompts, rendering UI widgets via ctx.ui.setWidget for the manager's worker-status panel, working with pi's session model (--no-session vs persistent, --continue, --fork, .pi/agent/sessions/), driving pi externally via --mode rpc JSONL, or wiring the PI_SWARM_AGENT_ID env var into a worker. Pi is @mariozechner/pi-coding-agent — a minimal terminal coding harness whose entire extension surface is the ExtensionAPI passed to a default-exported function.
 ---
 
-# Pi for the embercleave swarm
+# Pi for the trinisphere swarm
 
 Pi (`@mariozechner/pi-coding-agent`, repo `badlogic/pi-mono`) is Layer 3: every worker is `pi --no-session` in a container; the manager is `pi` in its own Quadlet (arch.md:293, arch.md:519). The whole swarm is four pi extensions — no separate daemon.
 
@@ -74,7 +74,7 @@ arch.md:287, arch.md:157. The Quadlet sets `Environment=PI_SWARM_AGENT_ID=%i` on
 ## References
 
 - `references/extension-api.md` — lifecycle events, `pi.*` and `ctx.*` methods, `registerTool` shape.
-- `references/cli-flags.md` — `pi` flags used by embercleave.
+- `references/cli-flags.md` — `pi` flags used by trinisphere.
 - `references/rpc-mode.md` — full JSONL protocol for `--mode rpc`.
 - `references/sessions.md` — `~/.pi/agent/sessions/` layout, fork/continue, `--no-session`.
 - Upstream: `https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent/docs` is canonical. Verify against the version pinned in `package.json` if anything looks off.

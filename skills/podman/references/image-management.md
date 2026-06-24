@@ -42,7 +42,7 @@ Accepted formats:
 - `docker-dir` and `oci-dir` directories
 - Compressed variants (.tar.gz, .tar.bz2, .tar.xz)
 
-embercleave standardizes on **`oci-archive`** — it's the open standard, plays
+trinisphere standardizes on **`oci-archive`** — it's the open standard, plays
 nicely with future tooling (skopeo, registries, sigstore), and is what
 fedora-bootc tooling already speaks.
 
@@ -59,7 +59,7 @@ For a fully offline first boot, `load` is the only option.
 Once an image is in local storage, it's addressable via the
 `containers-storage:` transport. Quadlet's `Image=` directive resolves names
 through this transport before falling back to a registry pull, which is why
-the embercleave template uses:
+the trinisphere template uses:
 
 ```ini
 [Container]
@@ -69,7 +69,7 @@ Image=localhost/pi-worker:latest
 The `localhost/` prefix tells Podman "this is not a registry name, look in
 local storage." Combined with the `podman load` in the Containerfile, this
 guarantees no registry traffic at boot. If the image were tagged
-`docker.io/embercleave/pi-worker:latest` instead, Podman might attempt a
+`docker.io/trinisphere/pi-worker:latest` instead, Podman might attempt a
 pull on cache miss; using `localhost/` forecloses that.
 
 To verify on a running host:
@@ -92,7 +92,7 @@ podman tag pi-worker:latest localhost/pi-worker:latest
 podman save --format oci-archive -o pi-worker.tar localhost/pi-worker:latest
 
 # Build the bootc base, which COPYs and loads pi-worker.tar
-podman build -t embercleave-host:latest -f Containerfile.bootc .
+podman build -t trinisphere-host:latest -f Containerfile.bootc .
 ```
 
 The tag must match exactly what the Quadlet `Image=` line expects.
@@ -107,7 +107,7 @@ read-only base. At runtime, rootless storage lives under the user home
 (`~/.local/share/containers/storage/`); rootful runtime storage lives under
 `/var/lib/containers/storage/`.
 
-embercleave's worker is loaded into the **rootful** image-time store inside
+trinisphere's worker is loaded into the **rootful** image-time store inside
 the build, but at runtime it's served from there read-only via the
 [additional image stores] mechanism — the rootless user can read images from
 the system store without copying. This is configured in

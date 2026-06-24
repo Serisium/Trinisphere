@@ -6,7 +6,7 @@ Quadlet translates `[Container]` keys into `podman run` flags at generator time.
 
 | Key | Podman flag | Notes |
 |-----|-------------|-------|
-| `Image=` | first positional argument | **Required.** Use a fully qualified reference for `AutoUpdate=registry`. `localhost/pi-worker:latest` for embercleave. |
+| `Image=` | first positional argument | **Required.** Use a fully qualified reference for `AutoUpdate=registry`. `localhost/pi-worker:latest` for trinisphere. |
 | `ContainerName=` | `--name` | Without this, Quadlet auto-names as `systemd-<service>`. The pi-worker template sets `ContainerName=pi-worker-%i` so `podman ps` is readable. |
 | `Exec=` | trailing positional args | Command + args after the image. Tokenized like a shell line; multi-line continuations supported with `\`. |
 | `WorkingDir=` | `--workdir` | Set CWD inside the container. |

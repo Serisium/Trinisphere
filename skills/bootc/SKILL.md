@@ -1,9 +1,9 @@
 ---
 name: bootc
-description: Reference for fedora-bootc, the Layer 1 hardened OS image for embercleave. Use when authoring or modifying the embercleave Containerfile, the /etc/containers/systemd/ Quadlet layout, tmpfiles.d, the swarm user setup, or anything to do with bootc CLI behavior (status, upgrade, switch, install, rollback) and transactional image-based updates. Also use when reasoning about what survives a bootc upgrade vs. what is wiped, what belongs in /usr vs /var vs /etc vs /home/swarm, or when debugging why something added to the Containerfile did not appear on the running host. Triggers: bootc, fedora-bootc, bootable container, bootc upgrade, bootc switch, bootc install, ostree, composefs, image-based OS, transactional update, read-only root, /etc/containers/systemd, Quadlet image, hardened host image.
+description: Reference for fedora-bootc, the Layer 1 hardened OS image for trinisphere. Use when authoring or modifying the trinisphere Containerfile, the /etc/containers/systemd/ Quadlet layout, tmpfiles.d, the swarm user setup, or anything to do with bootc CLI behavior (status, upgrade, switch, install, rollback) and transactional image-based updates. Also use when reasoning about what survives a bootc upgrade vs. what is wiped, what belongs in /usr vs /var vs /etc vs /home/swarm, or when debugging why something added to the Containerfile did not appear on the running host. Triggers: bootc, fedora-bootc, bootable container, bootc upgrade, bootc switch, bootc install, ostree, composefs, image-based OS, transactional update, read-only root, /etc/containers/systemd, Quadlet image, hardened host image.
 ---
 
-# bootc (fedora-bootc) for embercleave
+# bootc (fedora-bootc) for trinisphere
 
 ## What bootc is
 
@@ -11,7 +11,7 @@ bootc ships a full Linux OS as an OCI/Docker image. The container includes the k
 
 This is the opposite mental model from a package-managed host. You do not `dnf install` on the running machine to add software. You change the Containerfile, rebuild, push, and `bootc upgrade`. Anything written to the image-managed paths at runtime is lost on the next deployment swap.
 
-## embercleave-specific layout
+## trinisphere-specific layout
 
 The Containerfile is sketched in `arch.md:349-382` (section "Containerfile sketch"). It is built `FROM quay.io/fedora/fedora-bootc:latest`, dnf-installs nodejs/npm/git, creates the unprivileged `swarm` user, npm-installs the four pi-swarm packages globally, `podman load`s the embedded `pi-worker.tar`, copies Quadlets into `/etc/containers/systemd/`, drops a tmpfiles.d snippet, and `loginctl enable-linger swarm`.
 

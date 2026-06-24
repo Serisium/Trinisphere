@@ -1,4 +1,4 @@
-# Podman secrets in embercleave
+# Podman secrets in trinisphere
 
 arch.md:77 mandates that secrets are managed via `podman secret`, never baked
 into the image. This file covers the lifecycle and the Quadlet integration.
@@ -51,7 +51,7 @@ Rootless secrets live under `$XDG_DATA_HOME/containers/storage/secrets/`
 (typically `~/.local/share/containers/storage/secrets/`). The default driver
 is `file`, which means the value is stored read-protected (mode 0600) on disk
 under the swarm user. The `pass` driver (GPG-encrypted) and `shell` driver
-(custom script) exist but aren't used in embercleave — the file driver is
+(custom script) exist but aren't used in trinisphere — the file driver is
 sufficient because the bootc host already protects `/var` per its image
 policy.
 
@@ -72,7 +72,7 @@ Secret=worker-github-token,type=mount,target=github-token,mode=0400
 Options on `Secret=`:
 
 - `type=mount` — secret appears as a file (default; what we want).
-- `type=env` — secret appears as an env var. **Avoid in embercleave**; defeats
+- `type=env` — secret appears as an env var. **Avoid in trinisphere**; defeats
   the point.
 - `target=<path-or-name>` — for mount: filename under `/run/secrets/`. Without
   a leading `/`, it's relative; with a leading `/`, it's an absolute path.
@@ -121,7 +121,7 @@ existing lifecycle bus.
   means secrets must exist on the target host before any Quadlet using them
   starts. First-boot bootstrap creates them.
 - Secrets are **per-user**. Rootful and rootless secret stores are separate.
-  Since embercleave is rootless-only, there's only one store and it's the
+  Since trinisphere is rootless-only, there's only one store and it's the
   swarm user's.
 
 ## Sources

@@ -1,9 +1,9 @@
 ---
 name: tsc-project-refs
-description: Reference for the embercleave TypeScript build — composite project references, `tsc -b`, NodeNext ESM resolution, and the `.js` import-extension requirement that catches every newcomer. Use when adding a new package to the workspace, wiring a new cross-package dependency in `references[]`, debugging a `Cannot find module './foo'` that would resolve fine without NodeNext, choosing between `import type` and a value import, editing `tsconfig.base.json` or a per-package `tsconfig.json`, untangling a stale `dist/.tsbuildinfo`, or explaining why every relative import ends in `.js` even though source files end in `.ts`. Triggers: `tsc -b`, `tsc --build`, composite project, `references`, `rootDir`, `outDir`, `tsBuildInfoFile`, NodeNext, `moduleResolution: NodeNext`, `.js` extension on imports, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noUnusedLocals`, `Cannot find module`, ESM-only.
+description: Reference for the trinisphere TypeScript build — composite project references, `tsc -b`, NodeNext ESM resolution, and the `.js` import-extension requirement that catches every newcomer. Use when adding a new package to the workspace, wiring a new cross-package dependency in `references[]`, debugging a `Cannot find module './foo'` that would resolve fine without NodeNext, choosing between `import type` and a value import, editing `tsconfig.base.json` or a per-package `tsconfig.json`, untangling a stale `dist/.tsbuildinfo`, or explaining why every relative import ends in `.js` even though source files end in `.ts`. Triggers: `tsc -b`, `tsc --build`, composite project, `references`, `rootDir`, `outDir`, `tsBuildInfoFile`, NodeNext, `moduleResolution: NodeNext`, `.js` extension on imports, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noUnusedLocals`, `Cannot find module`, ESM-only.
 ---
 
-# TypeScript build in embercleave
+# TypeScript build in trinisphere
 
 Authoritative TypeScript references for this skill: the modules-reference handbook page (https://www.typescriptlang.org/docs/handbook/modules/reference.html), the project-references handbook page (https://www.typescriptlang.org/docs/handbook/project-references.html), and the per-flag tsconfig reference (https://www.typescriptlang.org/tsconfig). Where this skill quotes a rule it cites the URL inline.
 
@@ -12,7 +12,7 @@ Authoritative TypeScript references for this skill: the modules-reference handbo
 The workspace is one TypeScript "solution" composed of four package-level projects:
 
 ```
-embercleave/
+trinisphere/
 ├── tsconfig.base.json        # shared compilerOptions
 ├── tsconfig.json             # solution: { files: [], references: [...] }
 └── packages/
@@ -85,7 +85,7 @@ Key invariants:
 
 - `rootDir: "src"` — `tsc` rejects files outside `src/` (so test files compile through Vitest's transformer, not `tsc`).
 - `outDir: "dist"` — matches `package.json#exports` (`./dist/index.js`).
-- `references[].path` mirrors the runtime `dependencies` graph: any package imported via `@serisium/embercleave-*` must be listed.
+- `references[].path` mirrors the runtime `dependencies` graph: any package imported via `@serisium/trinisphere-*` must be listed.
 
 When you add a dependency on another workspace package:
 
@@ -97,7 +97,7 @@ Forgetting step 2 produces a successful single-package build but a broken `tsc -
 
 ## The `.js` extension on relative imports
 
-Under `moduleResolution: NodeNext`, **`import` statements** for relative paths must include the runtime extension; **extensionless relative paths are not supported in `import`** (https://www.typescriptlang.org/docs/handbook/modules/reference.html). Directory imports (e.g. `./use-cases` resolving to `./use-cases/index.js`) are likewise **not supported in `import`** under `nodenext`/`node16` — the same handbook page contrasts this with `require()`, which retains both. embercleave is ESM-only, so the strict `import` rules apply everywhere.
+Under `moduleResolution: NodeNext`, **`import` statements** for relative paths must include the runtime extension; **extensionless relative paths are not supported in `import`** (https://www.typescriptlang.org/docs/handbook/modules/reference.html). Directory imports (e.g. `./use-cases` resolving to `./use-cases/index.js`) are likewise **not supported in `import`** under `nodenext`/`node16` — the same handbook page contrasts this with `require()`, which retains both. trinisphere is ESM-only, so the strict `import` rules apply everywhere.
 
 Because TypeScript does not rewrite paths, the source must already write `.js`:
 
@@ -115,14 +115,14 @@ Why the source uses `.js` rather than `.ts`:
 - Vitest, Vite, and most modern bundlers understand the `.js`-points-at-`.ts` convention via TypeScript's own resolver.
 - Switching to `.ts` would break every published `dist/` consumer.
 
-This rule applies to every relative import in `src/` and in `test/`. Bare-package imports (`@serisium/embercleave-protocol`) and Node built-ins (`node:net`) do *not* take an extension.
+This rule applies to every relative import in `src/` and in `test/`. Bare-package imports (`@serisium/trinisphere-protocol`) and Node built-ins (`node:net`) do *not* take an extension.
 
 ## `import type` vs. value imports
 
 Under NodeNext + ESM, `import type` is erased entirely from emit. Use it for:
 
 - Port interfaces (`import type { BusClientPort } from "..."`).
-- Schema-derived TS types (`import type { BusMessage } from "@serisium/embercleave-protocol"`).
+- Schema-derived TS types (`import type { BusMessage } from "@serisium/trinisphere-protocol"`).
 - Any name only referenced in type position.
 
 Mixing them is fine: `import { type Static, Type } from "typebox"`. The `type` keyword on individual specifiers gets erased; the unmarked ones become real imports.
@@ -134,7 +134,7 @@ Wrong choice symptom: a circular runtime import that disappears when you change 
 The handbook (https://www.typescriptlang.org/docs/handbook/project-references.html) describes `tsc --build` (`tsc -b` for short) as: *"Find all referenced projects, detect if they are up-to-date, build out-of-date projects in the correct order."* It also notes *"`tsc -b` effectively acts as if `noEmitOnError` is enabled for all projects."*
 
 - **Build everything from a clean tree:** `pnpm -r build` (runs `tsc -b` in topological order via pnpm filtering) or `tsc -b` from the workspace root.
-- **Force a rebuild of one package:** `pnpm --filter @serisium/embercleave-worker exec tsc -b --force`.
+- **Force a rebuild of one package:** `pnpm --filter @serisium/trinisphere-worker exec tsc -b --force`.
 - **Clean every package:** `pnpm clean` (root) → invokes `tsc -b --clean` per package.
 - **`dist/.tsbuildinfo` is incremental state.** It pairs with `composite` / `incremental` to record which inputs were last seen (https://www.typescriptlang.org/tsconfig/#tsBuildInfoFile). Delete it only when you suspect cache corruption — usually the symptom is "I changed a `.d.ts` and downstream did not rebuild," and the right fix is `--force`, not deleting state files by hand.
 

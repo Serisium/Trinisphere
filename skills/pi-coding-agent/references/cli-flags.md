@@ -1,4 +1,4 @@
-# Pi CLI flags relevant to embercleave
+# Pi CLI flags relevant to trinisphere
 
 Source: `https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/README.md`. Binary name: `pi` (installed by `npm i -g @mariozechner/pi-coding-agent`).
 
@@ -11,17 +11,17 @@ Source: `https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/REA
 | `--mode json` | JSON | Streams every event as a JSON line on stdout. |
 | `--mode rpc` | RPC | LF-delimited JSONL request/response over stdin/stdout. The manager runs this for arch.md:519 option (b) "manager runs in `--mode rpc` and a thin HTTP wrapper exposes it". See `rpc-mode.md`. |
 
-Pi also has SDK mode (importing the package), which is not used by embercleave — every embercleave-controlled pi is a child process.
+Pi also has SDK mode (importing the package), which is not used by trinisphere — every trinisphere-controlled pi is a child process.
 
 ## Session flags
 
-| Flag | Effect | embercleave usage |
+| Flag | Effect | trinisphere usage |
 |---|---|---|
 | `--no-session` | Ephemeral. Pi neither reads nor writes a session file. | **Worker default** (arch.md:293, arch.md:506). |
 | `--session <path\|id>` | Use a specific session file or partial UUID. | Future: `--session $PI_SWARM_AGENT_ID` once persistent sessions land (arch.md:506-510). |
-| `--fork <path\|id>` | Copy an existing session into a new file in the current project. | Not used by embercleave v1. |
+| `--fork <path\|id>` | Copy an existing session into a new file in the current project. | Not used by trinisphere v1. |
 | `-c`, `--continue` | Resume the most recent session in the current `cwd`. | Not used by workers because each container has a fresh cwd. |
-| `-r`, `--resume` | Browse and pick a past session. | Interactive only; not used by embercleave. |
+| `-r`, `--resume` | Browse and pick a past session. | Interactive only; not used by trinisphere. |
 | `--session-dir <dir>` | Override session storage location for this invocation. | Could be set per-worker if persistence is enabled. See also `PI_CODING_AGENT_SESSION_DIR`. |
 
 ## Model flags
@@ -48,7 +48,7 @@ Exec=pi --no-session
 
 That's the whole worker boot command. Everything else (model, agent id, initial prompt) flows through env vars and the manager-driven RPC channel — there is no static prompt argument because the worker exists to serve bus messages.
 
-## Flags embercleave does **not** use
+## Flags trinisphere does **not** use
 
 - `--print` / `-p` — workers are long-running, not request-response.
 - `-r` / `--resume` — interactive picker.

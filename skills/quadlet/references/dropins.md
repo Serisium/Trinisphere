@@ -49,7 +49,7 @@ If you find yourself writing many per-instance drop-ins that look similar, that'
 
 Adding, removing, or editing a drop-in `.conf` requires `systemctl --user daemon-reload` (or `systemctl daemon-reload` for system units). The template itself does not need to change; the merged generator output does, and that's only re-derived on reload.
 
-This is one of the two normal triggers for a runtime `daemon-reload` in embercleave (the other being a deliberate template upgrade). Routine spawn/stop of instances does **not** need reload.
+This is one of the two normal triggers for a runtime `daemon-reload` in trinisphere (the other being a deliberate template upgrade). Routine spawn/stop of instances does **not** need reload.
 
 ## Known issue #26555: drop-in path mixing
 

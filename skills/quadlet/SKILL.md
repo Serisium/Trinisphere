@@ -1,17 +1,17 @@
 ---
 name: quadlet
-description: Author and modify Quadlet unit files (.container, .pod, .volume, .network, .image, .kube, .build) for the embercleave pi swarm. Use when editing pi-worker@.container, pi-mgr.container, or pi-swarm.target; creating drop-in overrides under .container.d/; reasoning about template instances (foo@id.service); deciding when systemctl daemon-reload is required; or mapping podman run flags to [Container] keys. Also covers Quadlet quirks (Podman issue #25902 templated-volume cross-ref bug, ignored DefaultInstance=). Quadlet is Podman's systemd integration; .container files in /etc/containers/systemd/ are processed by the podman-system-generator at daemon-reload time into transient .service units.
+description: Author and modify Quadlet unit files (.container, .pod, .volume, .network, .image, .kube, .build) for the trinisphere pi swarm. Use when editing pi-worker@.container, pi-mgr.container, or pi-swarm.target; creating drop-in overrides under .container.d/; reasoning about template instances (foo@id.service); deciding when systemctl daemon-reload is required; or mapping podman run flags to [Container] keys. Also covers Quadlet quirks (Podman issue #25902 templated-volume cross-ref bug, ignored DefaultInstance=). Quadlet is Podman's systemd integration; .container files in /etc/containers/systemd/ are processed by the podman-system-generator at daemon-reload time into transient .service units.
 ---
 
 # Quadlet for the pi swarm
 
-Quadlet is the **single source of truth** for worker container configuration in embercleave (arch.md:273). The host ships `pi-worker@.container` (templated workers), `pi-mgr.container` (manager), and `pi-swarm.target` (ordered shutdown). Everything else is per-instance variation layered on top.
+Quadlet is the **single source of truth** for worker container configuration in trinisphere (arch.md:273). The host ships `pi-worker@.container` (templated workers), `pi-mgr.container` (manager), and `pi-swarm.target` (ordered shutdown). Everything else is per-instance variation layered on top.
 
 ## Quadlet primer
 
 Quadlet is a systemd generator. Drop a declarative `.container` (or `.pod`, `.volume`, etc.) into a known directory; at boot and on every `daemon-reload` the generator at `/usr/lib/systemd/system-generators/podman-system-generator` (rootful) or `/usr/lib/systemd/user-generators/podman-user-generator` (rootless) emits a transient `.service` into `/run/systemd/generator/`. You then `systemctl start foo.service` like any other unit.
 
-**Source paths.** System (rootful): `/run/containers/systemd/`, `/etc/containers/systemd/` (where embercleave ships templates), `/usr/share/containers/systemd/`. User (rootless): `$XDG_RUNTIME_DIR/containers/systemd/`, `~/.config/containers/systemd/` (user drop-ins), then `/etc/containers/systemd/users/${UID}/`, `/etc/containers/systemd/users/`, `/usr/share/containers/systemd/users/${UID}/`, `/usr/share/containers/systemd/users/`.
+**Source paths.** System (rootful): `/run/containers/systemd/`, `/etc/containers/systemd/` (where trinisphere ships templates), `/usr/share/containers/systemd/`. User (rootless): `$XDG_RUNTIME_DIR/containers/systemd/`, `~/.config/containers/systemd/` (user drop-ins), then `/etc/containers/systemd/users/${UID}/`, `/etc/containers/systemd/users/`, `/usr/share/containers/systemd/users/${UID}/`, `/usr/share/containers/systemd/users/`.
 
 **Service name:** `foo.container` -> `foo.service`; `foo@.container` -> `foo@.service`, instantiated as `foo@bar.service`.
 

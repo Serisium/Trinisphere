@@ -1,9 +1,9 @@
 ---
 name: podman
-description: Use this skill for Podman concerns in embercleave — rootless container runtime setup (subuid/subgid, user namespaces), enabling and querying the Podman REST API socket from the manager pi, managing credentials with `podman secret` and the Quadlet `Secret=` directive, embedding the worker image into the bootc base via `podman load` from a tarball, and reading container state with `podman inspect` for the `swarm_inspect` tool. Trigger when work involves the Podman socket, libpod API, secret lifecycle, image pre-population, or container metadata inspection.
+description: Use this skill for Podman concerns in trinisphere — rootless container runtime setup (subuid/subgid, user namespaces), enabling and querying the Podman REST API socket from the manager pi, managing credentials with `podman secret` and the Quadlet `Secret=` directive, embedding the worker image into the bootc base via `podman load` from a tarball, and reading container state with `podman inspect` for the `swarm_inspect` tool. Trigger when work involves the Podman socket, libpod API, secret lifecycle, image pre-population, or container metadata inspection.
 ---
 
-# Podman in embercleave
+# Podman in trinisphere
 
 Podman is **Layer 2** of the stack (arch.md:67) — the rootless container runtime
 under which the manager pi orchestrates the worker swarm via Quadlet-generated
@@ -24,7 +24,7 @@ systemd units (arch.md:67-68). All Podman operations run as the unprivileged
 
 ### Authority boundary (arch.md:20, 121)
 
-The most important Podman invariant in embercleave: **workers MUST NOT have
+The most important Podman invariant in trinisphere: **workers MUST NOT have
 access to the Podman socket.** The manager pi is the only process that talks
 to `podman.sock`. Worker Quadlets run as the same `swarm` user but the
 template grants no socket bind-mount. Reject any change that exposes the
@@ -82,7 +82,7 @@ Quadlet (arch.md:67, 271) is a systemd generator: at `daemon-reload` it
 reads `~/.config/containers/systemd/*.container` and writes `.service` units
 wrapping `podman run`. The generator runs as the user, not via the socket;
 the socket only matters for the manager's runtime introspection. Key
-directives in the embercleave templates: `Image=localhost/pi-worker:latest`,
+directives in the trinisphere templates: `Image=localhost/pi-worker:latest`,
 `Secret=<name>,type=mount,target=...`, `Notify=true`.
 
 ## Common pitfalls

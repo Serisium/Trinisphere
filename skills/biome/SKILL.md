@@ -1,15 +1,15 @@
 ---
 name: biome
-description: Reference for Biome (`@biomejs/biome`), the single linter+formatter+import-organiser used across the embercleave workspace. Use when running `pnpm lint` / `pnpm fix` / `pnpm format`, debugging a CI lint failure, deciding whether a file legitimately needs a `default export` (warning), adding a non-null assertion in production vs. test code, reading or editing `biome.json`, choosing where a new override block belongs (e.g. `framework/extension-entry.ts` is the only `default export` exception), or explaining why a file's formatting changed after a checkout. Triggers: biome, `@biomejs/biome`, `biome check`, `biome.json`, `noDefaultExport`, `noNonNullAssertion`, `organizeImports`, lint failure, formatter conflict, `pnpm lint`, `pnpm fix`.
+description: Reference for Biome (`@biomejs/biome`), the single linter+formatter+import-organiser used across the trinisphere workspace. Use when running `pnpm lint` / `pnpm fix` / `pnpm format`, debugging a CI lint failure, deciding whether a file legitimately needs a `default export` (warning), adding a non-null assertion in production vs. test code, reading or editing `biome.json`, choosing where a new override block belongs (e.g. `framework/extension-entry.ts` is the only `default export` exception), or explaining why a file's formatting changed after a checkout. Triggers: biome, `@biomejs/biome`, `biome check`, `biome.json`, `noDefaultExport`, `noNonNullAssertion`, `organizeImports`, lint failure, formatter conflict, `pnpm lint`, `pnpm fix`.
 ---
 
-# Biome in embercleave
+# Biome in trinisphere
 
 ## What Biome is
 
-Biome (https://biomejs.dev, https://www.npmjs.com/package/@biomejs/biome) is a single Rust binary that does linting, formatting, and import sorting, replacing ESLint + Prettier + organize-imports plugins. embercleave pins `@biomejs/biome@^1.9.4` at the workspace root; configuration lives in `biome.json` at the repo root and applies to every package — there are no per-package overrides except those expressed in the root config.
+Biome (https://biomejs.dev, https://www.npmjs.com/package/@biomejs/biome) is a single Rust binary that does linting, formatting, and import sorting, replacing ESLint + Prettier + organize-imports plugins. trinisphere pins `@biomejs/biome@^1.9.4` at the workspace root; configuration lives in `biome.json` at the repo root and applies to every package — there are no per-package overrides except those expressed in the root config.
 
-Biome 2.x reorganised the config schema (notably moving import organisation under `assist.actions.source.organizeImports`). embercleave's `biome.json` declares `"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json"` and uses the **1.x layout** throughout — top-level `organizeImports`, top-level `linter.rules`, etc. Do not paste in 2.x snippets without translating.
+Biome 2.x reorganised the config schema (notably moving import organisation under `assist.actions.source.organizeImports`). trinisphere's `biome.json` declares `"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json"` and uses the **1.x layout** throughout — top-level `organizeImports`, top-level `linter.rules`, etc. Do not paste in 2.x snippets without translating.
 
 ## Commands
 

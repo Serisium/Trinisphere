@@ -1,4 +1,4 @@
-# Rootless Podman in embercleave
+# Rootless Podman in trinisphere
 
 Layer 2 (arch.md:67) runs Podman entirely rootless. All worker and manager
 containers run as the unprivileged `swarm` user; isolation between workers is
@@ -12,7 +12,7 @@ Per upstream: "Containers created by a non-root user are not visible to other
 users and are not seen or managed by Podman running as root."
 (<https://docs.podman.io/en/latest/markdown/podman.1.html>)
 
-For embercleave the practical wins:
+For trinisphere the practical wins:
 
 - A worker compromise cannot escalate to root on the host without a separate
   kernel exploit; the rootless user namespace remaps every UID inside the
@@ -73,7 +73,7 @@ podman top <name> huser user
 
 The default rootless driver is **`overlay`** on kernel 5.12.9+ (every modern
 fedora-bootc qualifies). Older kernels fall back to `fuse-overlayfs`, which
-is slower and has different semantics — embercleave assumes native overlay.
+is slower and has different semantics — trinisphere assumes native overlay.
 
 Verify:
 

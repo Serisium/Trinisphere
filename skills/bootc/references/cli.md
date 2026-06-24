@@ -33,11 +33,11 @@ If you reboot before applying a `--download-only` stage, the staged deployment i
 Changes the image reference the host tracks, then stages it. Same as `upgrade` mechanically, but updates the tracked ref.
 
 ```sh
-bootc switch quay.io/embercleave/host:latest
-bootc switch --transport containers-storage embercleave-host:dev
+bootc switch quay.io/trinisphere/host:latest
+bootc switch --transport containers-storage trinisphere-host:dev
 ```
 
-Use this when moving between channels (e.g., `:latest` to `:stable`) or pinning to a digest. embercleave's update path is normally `bootc upgrade` once the tracked ref is set.
+Use this when moving between channels (e.g., `:latest` to `:stable`) or pinning to a digest. trinisphere's update path is normally `bootc upgrade` once the tracked ref is set.
 
 ## `bootc rollback`
 
@@ -69,7 +69,7 @@ Installs into a filesystem prepared by an external installer (Anaconda, bootc-im
 bootc install to-filesystem /mnt/target
 ```
 
-For embercleave the expected first-install path is bootc-image-builder producing a disk image (qcow2/ISO/raw) from the Containerfile, then booting that on the target host.
+For trinisphere the expected first-install path is bootc-image-builder producing a disk image (qcow2/ISO/raw) from the Containerfile, then booting that on the target host.
 
 ## Other useful subcommands
 
@@ -79,7 +79,7 @@ For embercleave the expected first-install path is bootc-image-builder producing
 
 ## Auto-update
 
-bootc ships a `bootc-fetch-apply-updates.timer` that runs `bootc upgrade --apply` on a schedule. embercleave does *not* enable this by default — image swaps interrupt worker sessions (arch.md:401-408), so updates are operator-driven.
+bootc ships a `bootc-fetch-apply-updates.timer` that runs `bootc upgrade --apply` on a schedule. trinisphere does *not* enable this by default — image swaps interrupt worker sessions (arch.md:401-408), so updates are operator-driven.
 
 To check or enable:
 

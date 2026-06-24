@@ -1,4 +1,4 @@
-# Project: embercleave
+# Project: trinisphere
 
 A custom bootc OS image for the Podman Desktop VM, derived from
 `quay.io/podman/machine-os`, that will eventually host a swarm of `pi`
@@ -26,8 +26,8 @@ speculative/deferred material to it.
   A creature *casts* children via an `equip` verb (it requests; `equip`
   performs), ids are hierarchical and equip-assigned, and grants
   attenuate down the tree. "Spawn" is "cast"; "worker" is "creature".
-- Build/test loop: `podman build -t localhost/embercleave-os:dev .`,
-  then `podman machine os apply containers-storage:localhost/embercleave-os:dev --restart`,
+- Build/test loop: `podman build -t localhost/trinisphere-os:dev .`,
+  then `podman machine os apply containers-storage:localhost/trinisphere-os:dev --restart`,
   then verify over `podman machine ssh`.
 
 ## Skills

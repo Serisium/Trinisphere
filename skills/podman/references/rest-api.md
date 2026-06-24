@@ -13,7 +13,7 @@ systemctl --user enable --now podman.socket
 loginctl enable-linger swarm
 ```
 
-`enable-linger` is mandatory in embercleave: without it, the user manager
+`enable-linger` is mandatory in trinisphere: without it, the user manager
 exits at logout and the socket disappears, so a reboot would leave the manager
 extension unable to call `swarm_inspect`. With linger on, the user systemd
 instance starts at boot and the socket is available before any Quadlet starts.
@@ -33,7 +33,7 @@ For the `swarm` user with UID 1000 this expands to
 logged in (linger guarantees this).
 
 The rootful socket — `/run/podman/podman.sock` — is **not** used by
-embercleave. Nothing in the system runs as root on the Layer 2 plane.
+trinisphere. Nothing in the system runs as root on the Layer 2 plane.
 
 ## Two API layers
 
@@ -43,7 +43,7 @@ embercleave. Nothing in the system runs as root on the Layer 2 plane.
    Useful only if you have an existing Docker client; missing many Podman
    features.
 2. **Libpod API** — Podman-native, richer responses, under
-   `/v<version>/libpod/...`. **Use this for embercleave.**
+   `/v<version>/libpod/...`. **Use this for trinisphere.**
 
 Reference: <https://docs.podman.io/en/latest/_static/api.html>
 
@@ -128,7 +128,7 @@ functionality, and thus allows arbitrary code execution as the user running
 the API, with no ability to limit or audit this access."
 (<https://docs.podman.io/en/latest/markdown/podman-system-service.1.html>)
 
-In embercleave that user is `swarm`. Holding the socket is equivalent to
+In trinisphere that user is `swarm`. Holding the socket is equivalent to
 running arbitrary code as `swarm`. This is exactly why arch.md:121 forbids
 workers from seeing it: a compromised worker that could reach
 `/run/user/1000/podman/podman.sock` could spawn its own containers, mount the
@@ -143,7 +143,7 @@ boundary; reviewers should treat any such diff as a security finding.
 
 ## TCP / network exposure
 
-Not used. embercleave keeps the socket Unix-only. If the manager ever needs
+Not used. trinisphere keeps the socket Unix-only. If the manager ever needs
 to live on a different host (it won't in v1), use SSH forwarding rather than
 a TCP listener — `ssh -L /tmp/podman.sock:/run/user/1000/podman/podman.sock`.
 

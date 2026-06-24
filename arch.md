@@ -1,4 +1,4 @@
-# Embercleave — Architecture
+# Trinisphere — Architecture
 
 **Status:** Target architecture as of 2026-06-18.
 
@@ -12,7 +12,7 @@ deferred "might later" material — only decisions.
 
 ## 1. What this is
 
-Embercleave is a custom operating system image for the Podman Desktop
+Trinisphere is a custom operating system image for the Podman Desktop
 virtual machine. The VM that Podman Desktop runs (`podman machine`) is
 itself a bootc system booted from `quay.io/podman/machine-os`. We derive
 our own image from that base and tell the machine to switch into it.
@@ -39,7 +39,7 @@ We build from `:5.8` to match the podman 5.8.2 client.
 
 The image reaches the VM with `podman machine os apply <image>` — for a
 local build, `podman machine os apply
-containers-storage:localhost/embercleave-os:dev --restart` — which runs
+containers-storage:localhost/trinisphere-os:dev --restart` — which runs
 `bootc switch` inside the machine. No qcow2 builds, no
 bootc-image-builder, no cloud-init, no Proxmox. Rollback is
 `podman machine ssh sudo bootc rollback` or re-applying the stock
@@ -106,7 +106,7 @@ The trust invariant of the whole system:
 
 > **No container that contains a model holds ambient authority — no
 > secrets, no podman socket, no network. Exactly one container,
-> `embercleave-equip`, holds all three, and it contains no model.**
+> `trinisphere-equip`, holds all three, and it contains no model.**
 
 Rationale: any LLM-bearing process is prompt-injectable, so the model
 may only *propose* actions; deterministic code decides what executes.

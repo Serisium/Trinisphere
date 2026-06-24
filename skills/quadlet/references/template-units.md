@@ -75,7 +75,7 @@ Issue is closed/stale with no fix planned.
 2. **Imperatively create a named volume** before `systemctl start`. The manager runs `podman volume create pi-worker-<id>` then references it as a literal name (`Volume=pi-worker-%i:/data` — note: literal volume name, not a `.volume` Quadlet reference). Adds cleanup burden (`podman volume rm` on stop).
 3. **One `.volume` per instance, not templated.** Ship `foo-alpha.volume`, `foo-beta.volume` as concrete files. Defeats the point of templating; only viable when the instance set is small and known at image build time.
 
-For embercleave, option 1 is canonical (arch.md:323).
+For trinisphere, option 1 is canonical (arch.md:323).
 
 ## Sources
 

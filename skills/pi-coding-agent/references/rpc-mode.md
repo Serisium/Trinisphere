@@ -1,6 +1,6 @@
 # Pi `--mode rpc`
 
-Source: `https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/rpc.md`. Activate with `pi --mode rpc`. Used by embercleave for arch.md:519 option (b): "manager runs in `--mode rpc` and a thin HTTP wrapper exposes it" — the wrapper is a separate process that bridges HTTP to pi's stdin/stdout.
+Source: `https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/rpc.md`. Activate with `pi --mode rpc`. Used by trinisphere for arch.md:519 option (b): "manager runs in `--mode rpc` and a thin HTTP wrapper exposes it" — the wrapper is a separate process that bridges HTTP to pi's stdin/stdout.
 
 ## Framing
 
@@ -104,5 +104,5 @@ The HTTP wrapper for the manager will need to surface these to the human (or aut
 
 The method list above is documented in `docs/rpc.md`. What is **inferred**:
 
-- That the embercleave HTTP wrapper can be a thin process that pipes raw HTTP request bodies to `prompt` / `steer` / `abort` requests on the pi RPC stream. This is the natural design but pi does not ship such a wrapper — it must be written.
+- That the trinisphere HTTP wrapper can be a thin process that pipes raw HTTP request bodies to `prompt` / `steer` / `abort` requests on the pi RPC stream. This is the natural design but pi does not ship such a wrapper — it must be written.
 - That `extension_ui_request` events flowing out of the manager (because `pi-swarm-manager` calls `ctx.ui.setWidget`) must be re-broadcast by the HTTP wrapper to give humans visibility into worker status. The pi RPC docs cover the protocol but say nothing about this UI-bridging design.

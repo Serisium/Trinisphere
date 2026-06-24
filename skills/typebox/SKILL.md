@@ -9,9 +9,9 @@ description: Reference for Typebox (`@sinclair/typebox`), the schema/validation 
 
 Typebox (`@sinclair/typebox`, https://github.com/sinclairzx81/typebox, https://www.npmjs.com/package/@sinclair/typebox) builds JSON Schema documents and TS types from the same definition. A schema is a plain JS value (`Type.Object({...})`); the static TS type is recovered with `Static<typeof Schema>`. Validation runs through the `Value.*` namespace, or — for hot paths — an ahead-of-time compiler in `@sinclair/typebox/compiler`.
 
-Two release lines: `0.x` LTS (current head ~0.34.x, ESM+CJS) and `1.x` (TypeScript 7+, ESM-only). embercleave is on LTS; everywhere this skill uses `Static<typeof T>` and `Value.*`, that is the LTS API.
+Two release lines: `0.x` LTS (current head ~0.34.x, ESM+CJS) and `1.x` (TypeScript 7+, ESM-only). trinisphere is on LTS; everywhere this skill uses `Static<typeof T>` and `Value.*`, that is the LTS API.
 
-## Role in embercleave
+## Role in trinisphere
 
 Per `arch.md` §4.1, `pi-swarm-protocol` is types-only and owns:
 

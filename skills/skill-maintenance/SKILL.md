@@ -1,9 +1,9 @@
 ---
 name: skill-maintenance
-description: Workflow for keeping embercleave skills aligned with official docs. **Auto-load whenever WebFetch or WebSearch is used on a project library** — vitest, @biomejs/biome, typebox, @mariozechner/pi-coding-agent, TypeScript handbook (NodeNext, project-references, tsconfig), podman, Quadlet, fedora-bootc, systemd, journald, RemoteCompose, MCP gateway — to fill a gap in a SKILL.md or reference file; when adding a new skill under `skills/`; when patching a reference with newly-fetched docs; when a SKILL.md claim looks unverified, paraphrased, or version-stale. Captures the verify→quote→cite→sync workflow: fetch authoritative docs, quote load-bearing claims verbatim, add inline parenthetical URL citations matching the `typebox` style, and update `AGENTS.md` (trigger index + layered-model table) for any new skill. Triggers: skill maintenance, library docs research, citation sync, skill drift, AGENTS.md sync, progressive disclosure, level-3 references.
+description: Workflow for keeping trinisphere skills aligned with official docs. **Auto-load whenever WebFetch or WebSearch is used on a project library** — vitest, @biomejs/biome, typebox, @mariozechner/pi-coding-agent, TypeScript handbook (NodeNext, project-references, tsconfig), podman, Quadlet, fedora-bootc, systemd, journald, RemoteCompose, MCP gateway — to fill a gap in a SKILL.md or reference file; when adding a new skill under `skills/`; when patching a reference with newly-fetched docs; when a SKILL.md claim looks unverified, paraphrased, or version-stale. Captures the verify→quote→cite→sync workflow: fetch authoritative docs, quote load-bearing claims verbatim, add inline parenthetical URL citations matching the `typebox` style, and update `AGENTS.md` (trigger index + layered-model table) for any new skill. Triggers: skill maintenance, library docs research, citation sync, skill drift, AGENTS.md sync, progressive disclosure, level-3 references.
 ---
 
-# Skill maintenance for embercleave
+# Skill maintenance for trinisphere
 
 ## What this skill is
 

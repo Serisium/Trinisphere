@@ -90,7 +90,7 @@ It can't, and the reason is structural, not a missing feature:
   *server* may be malicious — wall the server off from the network, let
   the trusted client connect in." `--isolate-network` builds a
   per-server internal network with egress/DNS/ingress proxy sidecars so
-  a rogue *tool* can't exfiltrate. Embercleave's untrusted party is the
+  a rogue *tool* can't exfiltrate. Trinisphere's untrusted party is the
   mirror image: the *creature* (prompt-injectable `pi`), while the
   upstream (exa) is benign. ToolHive has no notion of a hostile client
   that must be denied network and pinned to a positional identity —
@@ -141,7 +141,7 @@ exa directly.
 A "distributed graph issue tracker for AI agents," Dolt-backed. It
 replaces markdown TODO plans with a dependency-aware graph of work items
 ("beads") so agents handle long-horizon work without losing context.
-The pieces that matter for embercleave's `creature` model:
+The pieces that matter for trinisphere's `creature` model:
 
 - **Hierarchical IDs.** Epics nest as `bd-a3f8` → `bd-a3f8.1` →
   `bd-a3f8.1.1`. This is exactly the creature naming tree (a creature
@@ -159,7 +159,7 @@ The pieces that matter for embercleave's `creature` model:
 - **Socket-friendly storage.** Server mode speaks a **Unix domain
   socket** — the docs explicitly call this out as better than network
   allowlists "in sandboxed environments (e.g. Claude Code)." That lines
-  up precisely with embercleave's no-network, socket-only model: `equip`
+  up precisely with trinisphere's no-network, socket-only model: `equip`
   could host the bd server and expose it to creatures as one more
   positional socket (or as `bd` verbs brokered through `equip`).
 - Ships an MCP server (`beads-mcp`) and `bd setup` hooks for Claude/

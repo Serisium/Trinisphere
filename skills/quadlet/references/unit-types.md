@@ -5,11 +5,11 @@ Quadlet recognizes seven file extensions. Each generates a corresponding systemd
 | Extension | Generates | Maps to | Default `Type=` | When to reach for it |
 |-----------|-----------|---------|-----------------|----------------------|
 | `.container` | `name.service` | `podman run` | `notify` | A long-running container. Default for everything in the pi swarm. |
-| `.pod` | `name-pod.service` | `podman pod create` + member services | `forking` | Multiple containers sharing a network/IPC namespace. Not currently used in embercleave. |
+| `.pod` | `name-pod.service` | `podman pod create` + member services | `forking` | Multiple containers sharing a network/IPC namespace. Not currently used in trinisphere. |
 | `.volume` | `name-volume.service` | `podman volume create` | `oneshot` | A named Podman volume (lifecycle managed by systemd). **Avoid templating** — see template-units.md. |
 | `.network` | `name-network.service` | `podman network create` | `oneshot` | Custom Podman networks. The pi swarm uses host-path bus sockets, not custom networks. |
 | `.image` | `name-image.service` | `podman pull` | `oneshot` | Pre-pull an image so a container start doesn't block on registry I/O. The bootc image bakes `pi-worker:latest` directly into containers-storage, so we don't need this. |
-| `.kube` | `name.service` | `podman kube play` | `notify` | Kubernetes-style YAML deployments. Out of scope for embercleave. |
+| `.kube` | `name.service` | `podman kube play` | `notify` | Kubernetes-style YAML deployments. Out of scope for trinisphere. |
 | `.build` | `name-build.service` | `podman build` | `oneshot` | Build an image from a Containerfile at unit-start time. Not used; image is built upstream. |
 
 ## Section conventions
@@ -28,7 +28,7 @@ Each unit file has a Quadlet-owned section keyed by the type:
 
 Standard systemd sections (`[Unit]`, `[Service]`, `[Install]`) are passed through to the generated unit untouched. So `[Service] Restart=on-failure` in a `.container` ends up verbatim in the generated `.service`.
 
-## Decision rules for embercleave
+## Decision rules for trinisphere
 
 - **Worker process** -> `.container` (templated). Single source of truth at `/etc/containers/systemd/pi-worker@.container`.
 - **Manager process** -> `.container` (non-templated, single instance), enabled at boot via `[Install] WantedBy=default.target`.

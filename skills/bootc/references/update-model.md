@@ -1,6 +1,6 @@
 # bootc transactional update model
 
-This is what *actually happens* when an embercleave host upgrades, and how to reason about state preservation.
+This is what *actually happens* when an trinisphere host upgrades, and how to reason about state preservation.
 
 ## The A/B deployment model
 
@@ -34,7 +34,7 @@ The running root filesystem is not modified. This is the "transactional, in-plac
 | `/root` | preserved | not touched by bootc |
 | `/run`, `/tmp` | n/a | tmpfs, gone on reboot regardless |
 
-For embercleave (arch.md:384-399, 401-408): everything under `/home/swarm/` survives. Quadlet definitions in `/etc/containers/systemd/` are replaced with whatever the new image ships. `/run/pi-swarm/` is recreated by `tmpfiles.d` on boot.
+For trinisphere (arch.md:384-399, 401-408): everything under `/home/swarm/` survives. Quadlet definitions in `/etc/containers/systemd/` are replaced with whatever the new image ships. `/run/pi-swarm/` is recreated by `tmpfiles.d` on boot.
 
 ## What happens to running workers
 
@@ -68,11 +68,11 @@ For initial provisioning of a fresh host (not an upgrade), the path is one of:
 - **Anaconda + bootc install to-filesystem** — Anaconda is the standard Fedora installer. It runs interactively or via kickstart, sets up partitioning/LUKS/LVM, mounts the target, then invokes `bootc install to-filesystem /mnt/sysroot` to lay down the deployment.
 - **`bootc install to-disk`** — simple direct-to-block-device flow, mostly for demos and quick VM testing.
 
-For embercleave the deployment story is "build the image, ship it as a disk image via bootc-image-builder, boot the host on it." Day-2 updates are then `bootc upgrade`.
+For trinisphere the deployment story is "build the image, ship it as a disk image via bootc-image-builder, boot the host on it." Day-2 updates are then `bootc upgrade`.
 
 ## Auto-apply timer
 
-bootc ships `bootc-fetch-apply-updates.timer`, which would run `bootc upgrade --apply` automatically. **Do not enable it on embercleave hosts in v1** — automated reboots interrupt worker conversations without warning. Updates should be operator-driven until graceful drain exists.
+bootc ships `bootc-fetch-apply-updates.timer`, which would run `bootc upgrade --apply` automatically. **Do not enable it on trinisphere hosts in v1** — automated reboots interrupt worker conversations without warning. Updates should be operator-driven until graceful drain exists.
 
 ## Failure modes and rollback
 

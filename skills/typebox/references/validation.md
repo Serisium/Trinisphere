@@ -60,7 +60,7 @@ Specialized data-migration helper that aggressively reshapes `value` toward the 
 
 Lower-level utilities. Useful in tests and in tooling around the schemas; not generally needed inside the bus.
 
-## When each is appropriate inside embercleave
+## When each is appropriate inside trinisphere
 
 | Code path | Use |
 |---|---|

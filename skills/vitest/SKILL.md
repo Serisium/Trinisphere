@@ -1,15 +1,15 @@
 ---
 name: vitest
-description: Reference for Vitest, the test runner used by every behavioural package in the embercleave workspace. Use when writing or modifying `*.test.ts` files under `packages/<pkg>/test/`, choosing between hand-written stub classes and `vi.fn` / `vi.mock`, asserting on async behaviour, structuring `describe` / `it` blocks for use-case tests, debugging test imports that cross the dist/src boundary (NodeNext `.js` extensions still required in tests), or reasoning about why every package's `test` script is `vitest run --passWithNoTests`. Triggers: vitest, `describe`, `it`, `expect`, `vi.fn`, `vi.mock`, `vi.spyOn`, `--passWithNoTests`, test colocation, mocking the bus / pi host, `BusClientPort` / `PiHostPort` stubs, `connect-to-bus.test.ts`, ports-and-adapters tests.
+description: Reference for Vitest, the test runner used by every behavioural package in the trinisphere workspace. Use when writing or modifying `*.test.ts` files under `packages/<pkg>/test/`, choosing between hand-written stub classes and `vi.fn` / `vi.mock`, asserting on async behaviour, structuring `describe` / `it` blocks for use-case tests, debugging test imports that cross the dist/src boundary (NodeNext `.js` extensions still required in tests), or reasoning about why every package's `test` script is `vitest run --passWithNoTests`. Triggers: vitest, `describe`, `it`, `expect`, `vi.fn`, `vi.mock`, `vi.spyOn`, `--passWithNoTests`, test colocation, mocking the bus / pi host, `BusClientPort` / `PiHostPort` stubs, `connect-to-bus.test.ts`, ports-and-adapters tests.
 ---
 
-# Vitest in embercleave
+# Vitest in trinisphere
 
 ## What Vitest is
 
-Vitest (https://vitest.dev, https://www.npmjs.com/package/vitest, API reference at https://vitest.dev/api/vi.html) is a Vite-native test runner with a Jest-compatible API: `describe`, `it`, `expect`, plus `vi.*` for mocks, spies, timers, and module hoisting. embercleave pins `vitest@^2.1.8` at the workspace root; every behavioural package re-uses that pin transitively. There is no per-package `vitest.config.ts` — defaults are sufficient because the tests run TS sources through Vite's on-the-fly compilation rather than the built `dist/`.
+Vitest (https://vitest.dev, https://www.npmjs.com/package/vitest, API reference at https://vitest.dev/api/vi.html) is a Vite-native test runner with a Jest-compatible API: `describe`, `it`, `expect`, plus `vi.*` for mocks, spies, timers, and module hoisting. trinisphere pins `vitest@^2.1.8` at the workspace root; every behavioural package re-uses that pin transitively. There is no per-package `vitest.config.ts` — defaults are sufficient because the tests run TS sources through Vite's on-the-fly compilation rather than the built `dist/`.
 
-## Role in embercleave
+## Role in trinisphere
 
 Per `AGENTS.md` "Implementation conventions", every package keeps tests under `packages/<pkg>/test/<thing>.test.ts`, colocated with the package, never in a top-level `tests/` tree. The package script is intentionally:
 
@@ -78,8 +78,8 @@ The bus uses `node:net` UDS and is event-driven; tests that exercise reconnect o
 ## Running
 
 - `pnpm -r run test` — workspace-wide.
-- `pnpm --filter @serisium/embercleave-worker run test` — a single package.
-- `pnpm --filter @serisium/embercleave-worker exec vitest <pattern>` — interactive watch on a specific package.
+- `pnpm --filter @serisium/trinisphere-worker run test` — a single package.
+- `pnpm --filter @serisium/trinisphere-worker exec vitest <pattern>` — interactive watch on a specific package.
 
 There is no global `vitest` invocation at the workspace root; each package owns its own run.
 

@@ -4,9 +4,19 @@ A custom bootc OS image for the Podman Desktop VM, derived from
 `quay.io/podman/machine-os`, that will eventually host a swarm of `pi`
 coding agents as rootless containers under the `core` user.
 
-The architecture spec is **`arch.md`**. It contains only settled
-decisions — read it before any non-trivial change, and never add
-speculative/deferred material to it.
+## Governing documents
+
+- **`README.md` is a statement of fact for the repository's current
+  state.** It is human-curated and sacred. Never modify it. If it
+  becomes out of date, suggest edits or additions to the human instead
+  of making them yourself.
+- **`arch.md` holds this project's architectural decisions.** It may be
+  agent-written and may contain historical detail. Read it before any
+  non-trivial change. You are not permitted to make changes elsewhere
+  in the project that violate a decision in `arch.md` unless explicitly
+  told to. When such a decision is overridden, `arch.md` must be updated
+  to match the new decision. It contains only settled decisions — never
+  add speculative/deferred material to it.
 
 ## Working rules
 

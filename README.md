@@ -1,20 +1,20 @@
-# trinisphere
+# Trinisphere
 
 Trinisphere is a virtual machine or bare-metal OS which provides container-based isolation and management tools to a tree-based fleet of agent workers.
 
-> Please note: this repository currently holds documentation and research notes prior to any implementations. Details are subject to change, and code is expected not to match the docs.
+> Please note: this repository currently holds documentation and research notes prior to any implementations. Details are subject to change, and present code is not guaranteed to match the docs.
 # Installation
 Trinisphere requires a virtual machine or bare metal installation to run. Suited for either local sandboxed work or remote work on a powerful server, the experience is seamless.
 ## Podman Desktop
-The easiest way to run Trinisphere is locally, using tooling built into [Podman Desktop](~https://podman-desktop.io/~). Podman Desktop ships with several useful tools for managing and monitoring a set of containers.
+The easiest way to run Trinisphere is locally, using tooling built into [Podman Desktop](https://podman-desktop.io/). Podman Desktop ships with several useful tools for managing and monitoring a set of containers.
 
-Once installed, [create a new Podman machine](~https://podman-desktop.io/docs/podman/creating-a-podman-machine~) and specify `<trinisphere-image>` as your path.
+Once installed, [create a new Podman machine](https://podman-desktop.io/docs/podman/creating-a-podman-machine) and specify `<trinisphere-image>` as your path.
 ## Bare Metal
 Trinisphere also provides an atomic, bootc-based image which provides the same functionality as the Podman Desktop VM image, but is suited for installation on a physical machine and remote control.
 
 > TODO: Implement and describe installation process via https://docs.fedoraproject.org/en-US/bootc/bare-metal/
 
-Once installed and accessible over network, you may [add your machine to Podman Desktop](~https://podman-desktop.io/docs/podman/podman-remote~) by running `podman system connection add <IP>`
+Once installed and accessible over network, you may [add your machine to Podman Desktop](https://podman-desktop.io/docs/podman/podman-remote) by running `podman system connection add <IP>`
 # Usage
 Trinisphere simplifies both context management and permission structures by making them inherent to your task graph. Each task gets its own container, inherits the context of the nodes above it, and is ready to immediately begin work on the task assigned to it.
 

@@ -83,6 +83,11 @@ Active for this iteration:
   `/etc/containers/systemd/users/`, key mapping, daemon-reload rules.
 - [`systemd-units`](.agents/skills/systemd-units/SKILL.md) — user units,
   linger, journald debugging.
+- [`fcos-butane-ignition`](.agents/skills/fcos-butane-ignition/SKILL.md) —
+  Fedora CoreOS, Butane, and Ignition: the first-boot provisioning layer
+  under machine-os and the bare-metal/hypervisor install path (D3);
+  what podman machine's generated Ignition provisions and why
+  `--ignition-path` is off-limits; image-vs-Ignition boundary.
 - [`agent-sandboxing`](.agents/skills/agent-sandboxing/SKILL.md) — the
   network-denial + socket-brokering pattern behind D7/D8 (Anthropic
   sandbox-runtime and friends); load before touching worker isolation.

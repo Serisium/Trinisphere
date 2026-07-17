@@ -1,6 +1,6 @@
 ---
 name: skill-maintenance
-description: Workflow for keeping trinisphere skills aligned with official docs and the Agent Skills format. **Auto-load whenever ANY skill is created, modified, renamed, moved, or deleted** (any file under `.agents/skills/`), and whenever WebFetch or WebSearch is used on a project library — podman, Quadlet, fedora-bootc, systemd, journald, beads, dolt, vitest, @biomejs/biome, typebox, @mariozechner/pi-coding-agent, TypeScript handbook. Summarizes Anthropic's level 1/2/3 progressive-disclosure guidance and the agentskills.io open specification (SKILL.md frontmatter fields, directory layout, .agents/skills/ location convention, skills-ref validation). Captures the verify→quote→cite→sync→validate workflow: fetch authoritative docs, quote load-bearing claims verbatim, add inline URL citations, sync AGENTS.md's Active/Dormant list, run skills-ref validate. Triggers: skill maintenance, SKILL.md, agent skills spec, agentskills.io, skills-ref, progressive disclosure, citation sync, skill drift, AGENTS.md sync.
+description: "Workflow for keeping trinisphere skills aligned with official docs and the Agent Skills format. **Auto-load whenever ANY skill is created, modified, renamed, moved, or deleted** (any file under `.agents/skills/`), and whenever WebFetch or WebSearch is used on a project library — podman, Quadlet, fedora-bootc, Fedora CoreOS, Butane, Ignition, coreos-installer, systemd, journald, beads, dolt, vitest, @biomejs/biome, typebox, @mariozechner/pi-coding-agent, TypeScript handbook. Summarizes Anthropic's level 1/2/3 progressive-disclosure guidance and the agentskills.io spec (frontmatter fields, directory layout, skills-ref validation). Captures the verify→quote→cite→sync→validate workflow — fetch authoritative docs, quote load-bearing claims verbatim, add inline URL citations, sync AGENTS.md's Active/Dormant list, run skills-ref validate. Triggers — skill maintenance, SKILL.md, agent skills spec, agentskills.io, skills-ref, progressive disclosure, citation sync, skill drift, AGENTS.md sync."
 ---
 
 # Skill maintenance for trinisphere
@@ -70,6 +70,10 @@ Per-library starting points for `WebFetch`:
 | podman                 | `https://docs.podman.io/`                                   |
 | Quadlet                | `https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html` |
 | fedora-bootc           | `https://docs.fedoraproject.org/en-US/bootc/`               |
+| Fedora CoreOS          | `https://docs.fedoraproject.org/en-US/fedora-coreos/` (rendered site sits behind Anubis anti-bot; fall back to the raw AsciiDoc at `https://raw.githubusercontent.com/coreos/fedora-coreos-docs/main/modules/ROOT/pages/<page>.adoc`) |
+| Butane                 | `https://coreos.github.io/butane/` (specs: `/specs/`, fcos field reference: `/config-fcos-v1_7/`) |
+| Ignition               | `https://coreos.github.io/ignition/` (rationale, supported-platforms, operator-notes) |
+| coreos-installer       | `https://coreos.github.io/coreos-installer/`                |
 | systemd / journald     | `https://www.freedesktop.org/software/systemd/man/`         |
 
 When the public docs are thin (vitest's mocking page does not document `vi.fn`'s generic), drop down to the **version-pinned source** on GitHub: `https://github.com/<org>/<repo>/blob/v<version>/<path>`. Pin to the version this repo uses.
